@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
-// The surface every notebook figure is drawn on. Deliberately NOT the Golden
-// Thread palette: a figure is a sketch on a whiteboard, not part of the page.
+// The surface every notebook figure is drawn on. Deliberately NOT the Riso
+// Print palette: a figure is a sketch on a whiteboard, not part of the page.
 // That contrast is the point, so do not "fix" the white to cream.
 
 /** Dry-erase marker colors. Slightly desaturated, the way real markers dry. */

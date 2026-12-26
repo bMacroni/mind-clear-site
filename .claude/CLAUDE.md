@@ -130,14 +130,18 @@ Active or planned channels (see `docs/marketing-playbook.md` for detailed guidan
 
 ## Visual Identity
 
-- **Primary:** #000000 (buttons, active states, icons)
-- **Background:** #FFFFFF / #F9F9F9 (app surfaces)
-- **Text Primary:** #111111
-- **Text Secondary:** #444444
-- **Gold Accent:** #D4AF37 (priority indicators, premium markers)
-- **Success:** #10B981
-- **Error:** #EF4444
-- **Design philosophy:** Intentionally minimal. Black and white. Near-zero decoration. Calm and focused, not exciting or gamified.
+The site follows the app's **Riso Print** look (Dec 2026). The app is the source of truth: `docs/design-system/README.md` and `mobile/src/themes/colors.ts` in the MindClear repo.
+
+- **Paper:** #F6F1E7 (page background), #FFFDF8 (cards). Never pure white.
+- **Ink:** #14263D (text, outlines), #3E4F66 (secondary text)
+- **Orange:** #FF6C2F (the brand color). Put ink text on it, never white. For orange text on paper use #B83C0C.
+- **Teal:** #00A19A (hard "misprint" shadows, color fields)
+- **Yellow:** #FFE14D (color fields, highlights)
+- **Error:** #B91C1C
+- **Type:** Archivo for text, Archivo Black for titles
+- **Shapes:** ink outline plus a solid teal copy offset down and right. No blur.
+- **Mango the orangutan** is the mascot. Use the official shapes in `components/long-arm/Mango.tsx`. Never recolor Mango or give Mango a sad face.
+- **Design philosophy:** bold, strange and playful on the homepage, calm everywhere people read. Motion always has an off switch ("Hold still") and respects reduced-motion settings.
 
 ---
 
@@ -154,7 +158,7 @@ Active or planned channels (see `docs/marketing-playbook.md` for detailed guidan
 - Next.js 14, React 18, TypeScript
 - Tailwind CSS + shadcn/ui
 - Deployed on Vercel
-- Dark theme (#121212 background)
+- Riso Print theme: Tailwind tokens in `tailwind.config.js`, CSS variables in `app/globals.css`
 
 ---
 

@@ -17,61 +17,65 @@ module.exports = {
     },
     extend: {
       colors: {
-        // ── Golden Thread palette ──────────────────────────────────────────
+        // ── Riso Print palette ─────────────────────────────────────────────
+        // Same values as the app (MindClear repo: mobile/src/themes/colors.ts).
+        // The cream/gold names are kept so every page recolors at once, the
+        // way the app did it: "gold" now holds the riso orange family.
         // The named families. Prefer these when writing new markup:
         // bg-cream, bg-cream-warm, text-ink-muted, border-hairline, text-gold-deep.
         cream: {
-          DEFAULT: "#E8E8E2", // page background
-          warm: "#F5F1E1",    // cards, raised panels
+          DEFAULT: "#F6F1E7", // riso paper, page background
+          warm: "#FFFDF8",    // cards, raised panels
         },
         ink: {
-          DEFAULT: "#111111", // headlines, primary text
-          muted: "#444444",   // body copy
-          soft: "#6B6B6B",    // tertiary text
-          faint: "#888888",   // captions, metadata
+          DEFAULT: "#14263D", // headlines, primary text
+          muted: "#3E4F66",   // body copy
+          soft: "#56647A",    // tertiary text
+          faint: "#5F6C80",   // captions, metadata
         },
         gold: {
-          DEFAULT: "#D4AF37", // the thread, nodes, focus states
-          deep: "#6B5A20",    // gold used as text (eyebrows, labels)
-          light: "#E6CF8E",   // gold at low emphasis
-          dark: "#2A2A1A",    // text on gold fills
+          DEFAULT: "#FF6C2F", // riso orange: fills and rules, never text
+          deep: "#B83C0C",    // orange that is dark enough for text on paper
+          light: "#FFC2A3",   // orange at low emphasis
+          dark: "#14263D",    // text on orange fills
         },
-        hairline: "#DEDCD2",  // borders, rules
+        riso: { teal: "#00A19A", yellow: "#FFE14D" },
+        hairline: "#D8D0BF",  // borders, rules
 
-        // ── shadcn/ui semantic slots, mapped onto Golden Thread ────────────
+        // ── shadcn/ui semantic slots, mapped onto Riso Print ───────────────
         // components/ui/* read these. Changing one restyles those primitives.
-        border: "#DEDCD2",
-        input: "#DEDCD2",
-        ring: "#D4AF37",
-        background: "#E8E8E2",
-        foreground: "#111111",
+        border: "#D8D0BF",
+        input: "#D8D0BF",
+        ring: "#FF6C2F",
+        background: "#F6F1E7",
+        foreground: "#14263D",
         primary: {
-          DEFAULT: "#111111",
-          foreground: "#F5F1E1",
+          DEFAULT: "#14263D",
+          foreground: "#FFFDF8",
         },
         secondary: {
-          DEFAULT: "#F5F1E1",
-          foreground: "#111111",
+          DEFAULT: "#FFFDF8",
+          foreground: "#14263D",
         },
         accent: {
-          DEFAULT: "#F5F1E1",
-          foreground: "#6B5A20",
+          DEFAULT: "#FFFDF8",
+          foreground: "#B83C0C",
         },
         muted: {
-          DEFAULT: "#F5F1E1",
-          foreground: "#6B6B6B",
+          DEFAULT: "#FFFDF8",
+          foreground: "#56647A",
         },
         card: {
-          DEFAULT: "#F5F1E1",
-          foreground: "#111111",
+          DEFAULT: "#FFFDF8",
+          foreground: "#14263D",
         },
         popover: {
-          DEFAULT: "#F5F1E1",
-          foreground: "#111111",
+          DEFAULT: "#FFFDF8",
+          foreground: "#14263D",
         },
         destructive: {
-          DEFAULT: "#EF4444",
-          foreground: "#F5F1E1",
+          DEFAULT: "#B91C1C",
+          foreground: "#FFFDF8",
         },
         success: "#10B981",
       },
@@ -96,7 +100,7 @@ module.exports = {
       },
       fontFamily: {
         sans: ["var(--font-sans)", "sans-serif"],
-        serif: ["var(--font-serif)", "serif"],
+        display: ["var(--font-display)", "sans-serif"],
         hand: ["var(--font-hand)", "Comic Sans MS", "cursive"],
       },
     },

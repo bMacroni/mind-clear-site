@@ -2,6 +2,13 @@
 
 Repo-specific gotchas for future `/design-sync` runs. Read before re-syncing.
 
+## Out of date since the Riso Print homepage (2026-12-26)
+
+The site moved from Golden Thread to the app's Riso Print look, and the homepage
+is now `components/long-arm/`. The ten marketing sections exported here are no
+longer used by any page, and `--font-serif` (Fraunces) is no longer loaded. Decide
+what the synced system should contain before running `/design-sync` again.
+
 ## This repo is not a design-system package
 
 It's a Next.js marketing site: no Storybook, no `dist/`, no package entry. The

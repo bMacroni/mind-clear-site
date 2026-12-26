@@ -20,10 +20,10 @@ export function NotebookShell({ eyebrow, ghost, title, intro, children }: Notebo
       </p>
       <div className="mc-content">
         <p className="flex items-baseline gap-3 mb-8">
-          <span className="font-serif italic text-base text-gold-deep">№</span>
+          <span className="font-display text-base text-gold-deep">№</span>
           <span className="text-xs uppercase tracking-[0.18em] text-gold-deep">{eyebrow}</span>
         </p>
-        <h1 className="font-serif text-4xl md:text-5xl font-light leading-tight text-ink">
+        <h1 className="font-display text-4xl md:text-6xl leading-none tracking-tight [&_em]:not-italic text-ink">
           {title}
         </h1>
         {intro ? <p className="mt-6 max-w-xl text-lg text-ink-muted">{intro}</p> : null}

@@ -1,14 +1,14 @@
 import type { Metadata } from 'next'
-import { Outfit, Fraunces, Caveat } from 'next/font/google'
+import { Archivo, Archivo_Black, Caveat } from 'next/font/google'
 import './globals.css'
 
-const outfit = Outfit({ subsets: ['latin'], variable: '--font-sans' })
-const fraunces = Fraunces({
-  weight: ['300', '400'],
-  style: ['normal', 'italic'],
+// The app's typefaces: Archivo for text, Archivo Black for titles.
+const archivo = Archivo({ subsets: ['latin'], display: 'swap', variable: '--font-sans' })
+const archivoBlack = Archivo_Black({
+  weight: '400',
   subsets: ['latin'],
   display: 'swap',
-  variable: '--font-serif',
+  variable: '--font-display',
 })
 
 // Handwriting for the notebook's whiteboard figures.
@@ -42,7 +42,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={`${outfit.variable} ${fraunces.variable} ${caveat.variable} font-sans`}>{children}</body>
+      <body className={`${archivo.variable} ${archivoBlack.variable} ${caveat.variable} font-sans`}>{children}</body>
     </html>
   )
 }

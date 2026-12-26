@@ -12,7 +12,7 @@ export function EntryRow({ entry }: { entry: Entry }) {
           {formatEntryDate(entry.date)}
         </time>
         <div>
-          <h2 className="font-serif text-2xl font-light leading-snug text-ink transition-colors group-hover:text-gold-deep">
+          <h2 className="font-display text-2xl leading-tight text-ink transition-colors group-hover:text-gold-deep">
             {entry.title}
           </h2>
           <p className="mt-1 max-w-xl text-ink-muted">{entry.excerpt}</p>

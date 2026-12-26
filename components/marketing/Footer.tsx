@@ -44,22 +44,19 @@ export default function Footer() {
 
   return (
     <footer
-      className="px-6 py-16"
-      style={{ backgroundColor: "#E8E8E2", borderTop: "1px solid rgba(17,17,17,0.14)" }}
+      className="bg-ink px-6 py-16 font-sans text-cream"
     >
       <div
-        className="grid grid-cols-1 md:grid-cols-3 gap-12"
-        style={{ paddingLeft: "var(--content-pad)", paddingRight: "1.5rem" }}
+        className="mx-auto grid max-w-[1240px] grid-cols-1 gap-12 md:grid-cols-3"
       >
         {/* Wordmark */}
         <div>
           <p
-            className="text-2xl mb-3"
-            style={{ fontFamily: "var(--font-serif)", fontWeight: 300, color: "#111111" }}
+            className="mb-3 font-display text-2xl"
           >
             Mind Clear
           </p>
-          <p className="text-sm max-w-xs" style={{ color: "#6B6B6B", fontWeight: 300 }}>
+          <p className="max-w-xs">
             For brains that work differently.
           </p>
         </div>
@@ -67,18 +64,16 @@ export default function Footer() {
         {/* Navigation */}
         <nav aria-label="Footer">
           <p
-            className="text-xs uppercase tracking-[0.18em] mb-4"
-            style={{ color: "#6B5A20", fontWeight: 300 }}
+            className="mb-4 font-bold"
           >
             Navigate
           </p>
-          <ul className="space-y-2">
+          <ul className="space-y-1">
             {navLinks.map((l) => (
               <li key={l.href}>
                 <Link
                   href={l.href}
-                  className="text-sm transition-colors hover:opacity-70"
-                  style={{ color: "#444444", fontWeight: 300 }}
+                  className="inline-block py-1 underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-4 focus-visible:outline-riso-yellow"
                 >
                   {l.label}
                 </Link>
@@ -90,16 +85,15 @@ export default function Footer() {
         {/* iOS waitlist */}
         <div>
           <p
-            className="text-xs uppercase tracking-[0.18em] mb-4"
-            style={{ color: "#6B5A20", fontWeight: 300 }}
+            className="mb-4 font-bold"
           >
             iOS coming soon
           </p>
-          <p className="text-sm mb-4" style={{ color: "#444444", fontWeight: 300 }}>
+          <p className="mb-4">
             Get notified when Mind Clear lands on iPhone.
           </p>
           {status === "success" ? (
-            <p className="text-sm" style={{ color: "#6B5A20", fontWeight: 300 }}>
+            <p role="status">
               You're on the list. We'll let you know.
             </p>
           ) : (
@@ -114,28 +108,22 @@ export default function Footer() {
                 placeholder="email@example.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full bg-transparent pr-10 py-2 text-sm focus:outline-none"
-                style={{
-                  borderBottom: "1px solid rgba(17,17,17,0.3)",
-                  color: "#111111",
-                  fontWeight: 300,
-                }}
+                className="w-full rounded-lg border-2 border-cream bg-transparent py-3 pl-4 pr-14 text-base text-cream placeholder:text-cream/70 focus:outline-none focus-visible:ring-4 focus-visible:ring-riso-yellow"
               />
               <button
                 type="submit"
                 aria-label="Join the iOS waitlist"
                 disabled={status === "loading"}
-                className="absolute right-0 top-1/2 -translate-y-1/2 transition-opacity hover:opacity-70"
-                style={{ color: "#6B5A20" }}
+                className="absolute right-1 top-1 flex h-11 w-11 items-center justify-center rounded-md bg-gold text-ink transition-opacity hover:opacity-80 focus-visible:outline focus-visible:outline-4 focus-visible:outline-riso-yellow"
               >
                 {status === "loading" ? (
-                  <Loader2 size={18} strokeWidth={1.5} className="animate-spin" />
+                  <Loader2 size={18} strokeWidth={2.5} className="animate-spin" />
                 ) : (
-                  <ArrowRight size={18} strokeWidth={1.5} />
+                  <ArrowRight size={18} strokeWidth={2.5} />
                 )}
               </button>
               {status === "error" && (
-                <p className="text-xs mt-2" style={{ color: "#EF4444", fontWeight: 300 }}>
+                <p role="alert" className="mt-2 text-sm font-bold text-riso-yellow">
                   {errorMsg}
                 </p>
               )}
@@ -145,12 +133,7 @@ export default function Footer() {
       </div>
 
       <p
-        className="mt-16 text-xs"
-        style={{
-          paddingLeft: "var(--content-pad)",
-          color: "#888888",
-          fontWeight: 300,
-        }}
+        className="mx-auto mt-16 max-w-[1240px] text-sm"
       >
         © 2026 Mind Clear. All rights reserved.
       </p>

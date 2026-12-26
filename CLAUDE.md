@@ -16,7 +16,7 @@ npm start        # Serve production build
 npm run lint     # next lint (ESLint via eslint-config-next)
 ```
 
-No test suite is configured.
+`npm test` runs the unit tests in `lib/*.test.ts`.
 
 ## Environment
 
@@ -31,18 +31,19 @@ Without these, `/api/waitlist` will fail at runtime but the site builds fine.
 
 **Stack:** Next.js 14 (App Router) + React 18 + TypeScript + Tailwind + shadcn/ui, deployed on Vercel.
 
-**Two sites live in one Next app:**
+**Pages:**
 
-1. **`app/page.tsx` — "Mind Clear Studio" landing page.** A client-rendered, animated marketing page composed of section components in `components/` (`InteractiveHero`, `Mission`, `FounderStory`, `FeaturedProject`, `ScrollTelling`, `Footer`). Dark theme (`#121212`). Uses `framer-motion` and `matter-js` for hero animations.
-2. **`app/case-studies/mind-clear/` — the Mind Clear app marketing page** (the main conversion target per `.claude/CLAUDE.md`).
+- `app/page.tsx`: the homepage, "The Long Arm". Everything is in `components/long-arm/`. `LongArm.tsx` holds the sections and copy, `useLongArm.ts` draws the arm and moves the hand (outside React, by setting attributes on `data-arm` elements), `HandNav.tsx` is the finger menu, `long-arm.css` the styles. The curve math is in `lib/arm-path.ts` and has tests. The arm is routed from measured section positions, so moving a section moves the arm, but adding one means adding waypoints in `plan()`.
+- `app/notebook/`: the blog, written in `content/notebook/*.md`, components in `components/notebook/`.
+- `app/privacy/`, `app/terms/`, `app/delete-account/`.
 
-Additional routes: `app/privacy/`, `app/terms/`, `app/delete-account/`. Legacy static HTML equivalents (`privacy.html`, `delete-account.html`, `reset-password.html`, `index_OLD.html`) exist at repo root — these are not served by Next and should generally be ignored unless explicitly working on them.
+`components/marketing/Footer.tsx` and `GooglePlayButton.tsx` are shared. The other files in `components/marketing/` are the previous gold-thread homepage. No page uses them; only `.design-sync/entry.tsx` still imports them. Legacy static HTML at the repo root is not served by Next and should be ignored unless explicitly working on it.
 
 **API:** `app/api/waitlist/` — single POST endpoint that appends emails to a Google Sheet via `googleapis`. This is the only server-side logic in the app.
 
-**Styling:** Tailwind with shadcn/ui conventions. `lib/utils.ts` provides the standard `cn()` helper (clsx + tailwind-merge). UI primitives live in `components/ui/`. Brand color tokens (black/white/#D4AF37 gold) are documented in `.claude/CLAUDE.md` — respect them when adding UI.
+**Styling:** Tailwind with shadcn/ui conventions. `lib/utils.ts` provides the standard `cn()` helper (clsx + tailwind-merge). UI primitives live in `components/ui/`. Brand colors (the app's Riso Print palette) are documented in `.claude/CLAUDE.md` — respect them when adding UI.
 
-**Client components:** Most section components use `"use client"` because of framer-motion / interactive animations. Keep server/client boundaries explicit when adding routes.
+**Client components:** The homepage and footer are client components; the notebook and its figures are server components. Keep server/client boundaries explicit when adding routes.
 
 ## Conventions
 

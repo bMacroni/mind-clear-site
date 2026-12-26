@@ -10,12 +10,12 @@ export function EntryHeader({ entry }: { entry: Entry }) {
         {number}
       </p>
       <p className="flex items-baseline gap-3 mb-8">
-        <span className="font-serif italic text-base text-gold-deep">№ {number}</span>
+        <span className="font-display text-base text-gold-deep">№ {number}</span>
         <span className="text-xs uppercase tracking-[0.18em] text-gold-deep">{eyebrow}</span>
       </p>
       <h1
         id="entry-title"
-        className="font-serif text-4xl md:text-5xl font-light leading-tight text-ink max-w-2xl"
+        className="font-display text-4xl md:text-5xl leading-none tracking-tight text-ink max-w-2xl"
       >
         {entry.title}
       </h1>
